@@ -2,6 +2,10 @@
 name = "rustapp"
 version = "0.1.0"
 edition = "2024"
+description = "The modern todo managing Android app."
+repository = "www.github.com/kitsay/todos"
+license-file = "./LICENSE"
+license = "MIT"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -11,7 +15,6 @@ name = "preview"
 required-features = ["preview"]
 
 [features]
-# under [features]
 preview = ["dep:x11rb", "dep:egui_glow", "dep:khronos-egl"]
 apk = ["dep:eframe", "dep:winit"]
 
@@ -20,14 +23,17 @@ apk = ["dep:eframe", "dep:winit"]
 egui = { version = "0.38.0", default-features = false, features = [
   "default_fonts",
 ] }
+
 x11rb = { version = "0.14.0", optional = true }
-# egui_software_backend = { version = "0.0.3", default-features = false, features = ["std"], optional = true }
+
 eframe = { version = "0.38.0", default-features = false, features = [
   "android-native-activity",
   "glow",
   "default_fonts",
 ], optional = true }
+
 egui_glow = { version = "0.38", default-features = false, optional = true }
+
 khronos-egl = { version = "6", features = ["dynamic"], optional = true }
 
 winit = { version = "0.30", features = [
