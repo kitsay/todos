@@ -17,14 +17,22 @@ apk = ["dep:eframe", "dep:winit"]
 
 
 [dependencies]
-egui = { version = "0.38.0", default-features = false, features = ["default_fonts"] }
+egui = { version = "0.38.0", default-features = false, features = [
+  "default_fonts",
+] }
 x11rb = { version = "0.14.0", optional = true }
 # egui_software_backend = { version = "0.0.3", default-features = false, features = ["std"], optional = true }
-eframe = { version = "0.38.0", default-features = false, features = ["android-native-activity", "glow", "default_fonts"], optional = true }
+eframe = { version = "0.38.0", default-features = false, features = [
+  "android-native-activity",
+  "glow",
+  "default_fonts",
+], optional = true }
 egui_glow = { version = "0.38", default-features = false, optional = true }
 khronos-egl = { version = "6", features = ["dynamic"], optional = true }
 
-winit = { version = "0.30", features = ["android-native-activity"], optional = true }
+winit = { version = "0.30", features = [
+  "android-native-activity",
+], optional = true }
 
 [profile.dev]
 debug = 0
