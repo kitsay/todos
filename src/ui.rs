@@ -16,7 +16,7 @@ pub struct State {
 pub fn draw(ui: &mut egui::Ui, s: &mut State) {
     let page = Frame::new().fill(BG).inner_margin(Margin::same(20));
 
-    egui::CentralPanel::default().frame(page).show_inside(ui, |ui| {
+    egui::CentralPanel::default().frame(page).show(ui, |ui| {
         ui.visuals_mut().override_text_color = Some(Color32::WHITE);
         ui.spacing_mut().item_spacing = vec2(8.0, 12.0);
 
