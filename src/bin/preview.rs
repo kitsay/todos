@@ -142,11 +142,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .get(&egui::ViewportId::ROOT)
                 .and_then(|v| Instant::now().checked_add(v.repaint_delay));
             let prims = ctx.tessellate(out.shapes, out.pixels_per_point);
-
-            let t = Instant::now();
             painter.clear([w.into(), h.into()], [0.0, 0.0, 0.0, 1.0]);
-            unsafe { gl.finish() };
-            let wait = t.elapsed();
             painter.paint_and_update_textures(
                 [w.into(), h.into()],
                 out.pixels_per_point,
@@ -155,14 +151,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             out.textures_delta.clear();
             unsafe { gl.finish() };
-            let draw = t.elapsed() - wait;
             api.swap_buffers(display, surface)?;
-            println!(
-                "wait {:?}, draw {:?}, present {:?}",
-                wait,
-                draw,
-                t.elapsed() - wait - draw
-            );
         }
         sleep(Duration::from_millis(8));
     }
