@@ -1,3 +1,8 @@
+// Note: 
+// This file is purely ai generated.
+// This file is not ment to be touched.
+// This file setups a tiny window so the app can be seen through X11 (desktop/termux).
+//
 use egui_glow::glow::{self, HasContext};
 use khronos_egl as egl;
 use rustapp::ui;
