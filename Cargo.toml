@@ -1,0 +1,46 @@
+[package]
+name = "rustapp"
+version = "0.1.0"
+edition = "2024"
+description = "The modern todo managing Android app."
+repository = "https://github.com/kitsay/todos"
+license-file = "./LICENSE"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "rustapp"
+path = "src/main.rs"
+required-features = ["preview"]
+
+[features]
+default = ["preview"]
+preview = ["dep:egui-termux-x11-previewer"]
+apk = ["dep:eframe", "dep:winit"]
+
+[dependencies]
+egui = { version = "0.38", default-features = false, features = [
+  "default_fonts",
+] }
+
+egui-termux-x11-previewer = {version = "0.1.1", optional = true}
+
+eframe = { version = "0.38", default-features = false, features = [
+  "android-game-activity",
+  "glow",
+  "default_fonts",
+], optional = true }
+
+winit = { version = "0.30", features = [
+  "android-game-activity",
+], optional = true }
+
+[profile.release]
+opt-level = "z"       # Optimize aggressively for binary size
+lto = true            # Link-Time Optimization removes dead code across crates
+codegen-units = 1     # Better cross-crate optimization
+strip = "symbols"     # Strip debug symbols from the compiled .so library
+panic = "abort"       # Remove stack-unwinding bloat
+
